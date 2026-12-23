@@ -1,0 +1,219 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Añadir un token de GitHub",
+        "description": "Repos Privados instala y actualiza integraciones personalizadas desde repositorios de GitHub, también los privados. Un solo token sirve para todos tus repositorios.\n\n1. En GitHub, abre la página para crear un [token nuevo]({new_token_url}).\n2. **Resource owner**: tu cuenta, o la organización propietaria de los repositorios.\n3. **Expiration**: hasta un año. Home Assistant te avisará antes de que caduque.\n4. **Repository access**: *Only select repositories*, y elige los repositorios que quieras instalar.\n5. **Permissions**: *Repository permissions* › **Contents**: *Read-only*. Nada más.\n6. Genera el token, cópialo y pégalo aquí.\n\nEl token se queda en Home Assistant y solo se envía a la API de GitHub.",
+        "data": {
+          "access_token": "Token"
+        },
+        "data_description": {
+          "access_token": "Un token de acceso personal específico (fine-grained), que empieza por github_pat_."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Cambiar el token de GitHub",
+        "description": "GitHub ya no acepta el token de {account}: ha caducado o se ha revocado.\n\nAbre [tus tokens]({tokens_url}) en GitHub, entra en el token, elige **Regenerate token** y una caducidad nueva, copia el token y pégalo aquí. Si ya no existe, crea un [token nuevo]({new_token_url}) con **Contents**: *Read-only* en los mismos repositorios.",
+        "data": {
+          "access_token": "Token"
+        },
+        "data_description": {
+          "access_token": "Un token de acceso personal específico (fine-grained), que empieza por github_pat_."
+        }
+      },
+      "reconfigure": {
+        "title": "Cambiar el token de GitHub",
+        "description": "Pega un token nuevo para {account}. Debe ser de la misma cuenta de GitHub y poder leer los mismos repositorios.\n\nPara renovar el actual, abre [tus tokens]({tokens_url}) en GitHub, entra en el token y elige **Regenerate token**. Para empezar de cero, crea un [token nuevo]({new_token_url}).",
+        "data": {
+          "access_token": "Token"
+        },
+        "data_description": {
+          "access_token": "Un token de acceso personal específico (fine-grained), que empieza por github_pat_."
+        }
+      }
+    },
+    "error": {
+      "not_fine_grained": "Usa un token específico (fine-grained), que empieza por github_pat_. Los clásicos no se pueden limitar a leer unos pocos repositorios.",
+      "invalid_auth": "GitHub rechaza este token. Comprueba que lo has copiado entero y que no ha caducado.",
+      "cannot_connect": "GitHub no ha respondido como se esperaba. Inténtalo de nuevo dentro de un momento.",
+      "wrong_account": "Este token es de otra cuenta de GitHub. Usa un token de {account}.",
+      "missing_access": "Este token no puede leer {repositories}. Dale acceso a esos repositorios en GitHub. Si alguno se borró o cambió de propietario, quítalo antes de Repos Privados.",
+      "unknown": "Error inesperado."
+    },
+    "abort": {
+      "already_configured": "Este token ya está añadido.",
+      "reauth_successful": "Token cambiado.",
+      "reconfigure_successful": "Token cambiado."
+    }
+  },
+  "config_subentries": {
+    "repository": {
+      "entry_type": "Repositorio",
+      "initiate_flow": {
+        "user": "Añadir repositorio"
+      },
+      "step": {
+        "user": {
+          "title": "Añadir un repositorio",
+          "description": "Elige un repositorio que el token pueda leer, o escribe `propietario/nombre`. Las actualizaciones siguen sus versiones publicadas en GitHub.\n\nSi su integración aún no está instalada, se instala la última versión y aparece un aviso en Reparaciones para reiniciar Home Assistant.",
+          "data": {
+            "repository": "Repositorio",
+            "prereleases": "Incluir versiones preliminares"
+          },
+          "data_description": {
+            "repository": "El repositorio que contiene la integración, como propietario/nombre.",
+            "prereleases": "Ofrece también las versiones marcadas como preliminares en GitHub."
+          }
+        },
+        "install": {
+          "title": "Instalar {repository}"
+        },
+        "adopt": {
+          "title": "Adoptar {integration}",
+          "description": "La integración `{integration}` {version} ya está instalada, pero no desde `{repository}`. Si continúas, no se cambia ni se desinstala nada: solo sus próximas actualizaciones vendrán de `{repository}`.\n\nSi también la gestiona otra herramienta, como el Marketplace, a partir de ahora actualízala solo desde aquí."
+        },
+        "reconfigure": {
+          "title": "Editar {repository}",
+          "data": {
+            "prereleases": "Incluir versiones preliminares"
+          },
+          "data_description": {
+            "prereleases": "Ofrece también las versiones marcadas como preliminares en GitHub."
+          }
+        }
+      },
+      "progress": {
+        "install": "Descargando y comprobando la última versión de `{repository}` para instalar su integración.\n\nPuedes cerrar esta ventana: la instalación continúa y el repositorio queda añadido al terminar. Si la integración ya estaba instalada, solo se adopta cuando lo confirmes aquí."
+      },
+      "error": {
+        "invalid_repository": "Escribe el repositorio como propietario/nombre, o pega su dirección de GitHub.",
+        "not_found": "No se encuentra el repositorio, o el token no puede leerlo. Añádelo en GitHub a los repositorios del token.",
+        "already_tracked": "Este repositorio ya está añadido.",
+        "no_release": "Este repositorio aún no tiene ninguna versión. Publica una (release) en GitHub y añádelo después.",
+        "only_prereleases": "Este repositorio solo tiene versiones preliminares. Activa «Incluir versiones preliminares» para añadirlo.",
+        "integration_tracked": "La integración {integration} ya se sigue desde otro repositorio.",
+        "integration_refused": "La versión contiene la integración {integration}. Desde aquí no se pueden sustituir las integraciones propias de Home Assistant ni Repos Privados.",
+        "integration_unreadable": "custom_components/{integration} ya existe, pero no contiene una integración con manifest.json y versión legibles. Arregla o quita esa carpeta e inténtalo de nuevo.",
+        "restarting": "Home Assistant se está reiniciando. Añade el repositorio cuando haya arrancado.",
+        "needs_newer_home_assistant": "La última versión necesita Home Assistant {minimum} o posterior. Actualiza antes Home Assistant.",
+        "no_space": "No hay espacio libre suficiente para instalar la integración. Libera espacio e inténtalo de nuevo.",
+        "too_large": "La versión ocupa más de {limit}, demasiado para descargarla. El repositorio puede adjuntar un zip más pequeño a sus versiones (consulta el README de Repos Privados).",
+        "invalid_release": "No se puede instalar la última versión: {error}",
+        "install_failed": "No se ha instalado nada: {error}",
+        "invalid_auth": "GitHub ya no acepta este token: ha caducado o se ha revocado. Pon uno nuevo (Home Assistant te lo pide) y vuelve a añadir el repositorio.",
+        "cannot_connect": "GitHub no ha respondido como se esperaba: {error}",
+        "unknown": "Error inesperado: hay más detalles en los registros de Home Assistant."
+      },
+      "abort": {
+        "entry_not_loaded": "Este token no funciona ahora mismo: GitHub lo ha rechazado o no se puede conectar. Resuélvelo antes de añadir repositorios.",
+        "already_configured": "Este repositorio ya está añadido.",
+        "already_tracked": "Este repositorio ya está añadido.",
+        "closed": "Se cerró la ventana.",
+        "entry_removed": "Se ha quitado este token.",
+        "installed": "{name} {version} está instalada y sus actualizaciones vendrán de `{repository}`. Reinicia Home Assistant para cargarla: hay un aviso en Reparaciones para hacerlo.",
+        "integration_tracked": "La integración {integration} ya se sigue desde otro repositorio.",
+        "tracked": "{name} {version} ya está instalada desde `{repository}`: sus actualizaciones vuelven a venir de ahí.",
+        "reconfigure_successful": "Repositorio actualizado."
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "reminder_days": "Avisarme antes de que caduque el token"
+        },
+        "data_description": {
+          "reminder_days": "Días de antelación con los que aparece el aviso en Reparaciones."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "token_expiration": {
+        "name": "Caducidad del token"
+      }
+    },
+    "button": {
+      "check_updates": {
+        "name": "Buscar actualizaciones"
+      }
+    }
+  },
+  "exceptions": {
+    "no_release": {
+      "message": "{repository} no tiene ninguna versión que instalar."
+    },
+    "invalid_version": {
+      "message": "{version} no es una versión."
+    },
+    "unknown_version": {
+      "message": "{repository} no tiene la versión {version}."
+    },
+    "cannot_check": {
+      "message": "No se pueden consultar las versiones de {repository}: {error}"
+    },
+    "install_failed": {
+      "message": "No se puede instalar {name} {tag}: {error}"
+    },
+    "install_restarting": {
+      "message": "No se puede instalar {name} {tag}: Home Assistant se está reiniciando. Inténtalo de nuevo cuando haya arrancado."
+    },
+    "install_needs_newer_home_assistant": {
+      "message": "No se puede instalar {name} {tag}: necesita Home Assistant {minimum} o posterior."
+    },
+    "install_no_space": {
+      "message": "No se puede instalar {name} {tag}: no hay espacio libre suficiente."
+    },
+    "install_too_large": {
+      "message": "No se puede instalar {name} {tag}: ocupa más de {limit}, demasiado para descargarla."
+    },
+    "install_already_installing": {
+      "message": "No se puede instalar {name} {tag}: ya se está instalando o está en espera."
+    }
+  },
+  "issues": {
+    "restart_required": {
+      "title": "Reinicia Home Assistant para cargar las integraciones cambiadas",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Reiniciar Home Assistant",
+            "description": "Home Assistant cargará {integrations} cuando arranque de nuevo.\n\nAntes se comprueba la configuración. ¿Reiniciar ahora?"
+          }
+        },
+        "abort": {
+          "invalid_config": "La configuración no es válida, así que no se ha reiniciado Home Assistant: {error}",
+          "migration_in_progress": "Home Assistant está actualizando su base de datos. Reinicia cuando termine.",
+          "install_in_progress": "Hay una instalación en curso. Reinicia cuando termine."
+        }
+      }
+    },
+    "token_expiring": {
+      "title": "El token de GitHub de {account} caduca pronto",
+      "fix_flow": {
+        "step": {
+          "renew": {
+            "title": "Renovar el token de GitHub",
+            "description": "El token de {account} caduca el {date}. Después dejarán de llegar actualizaciones.\n\n1. Abre [tus tokens]({tokens_url}) en GitHub y entra en este token.\n2. Elige **Regenerate token** y una caducidad nueva (hasta un año).\n3. Copia el token nuevo y pégalo aquí.\n\nSus repositorios y permisos siguen igual. Si prefieres empezar de cero, crea un [token nuevo]({new_token_url}) con **Contents**: *Read-only* en los mismos repositorios.",
+            "data": {
+              "access_token": "Token"
+            },
+            "data_description": {
+              "access_token": "Un token de acceso personal específico (fine-grained), que empieza por github_pat_."
+            }
+          }
+        },
+        "error": {
+          "not_fine_grained": "Usa un token específico (fine-grained), que empieza por github_pat_. Los clásicos no se pueden limitar a leer unos pocos repositorios.",
+          "invalid_auth": "GitHub rechaza este token. Comprueba que lo has copiado entero y que no ha caducado.",
+          "cannot_connect": "GitHub no ha respondido como se esperaba. Inténtalo de nuevo dentro de un momento.",
+          "wrong_account": "Este token es de otra cuenta de GitHub. Usa un token de {account}.",
+          "missing_access": "Este token no puede leer {repositories}. Dale acceso a esos repositorios en GitHub. Si alguno se borró o cambió de propietario, quítalo antes de Repos Privados.",
+          "unknown": "Error inesperado."
+        }
+      }
+    }
+  }
+}
