@@ -66,7 +66,7 @@
           }
         },
         "install": {
-          "title": "Install {repository}"
+          "title": "Install the integration"
         },
         "adopt": {
           "title": "Take over {integration}",

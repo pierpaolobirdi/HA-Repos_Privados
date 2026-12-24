@@ -210,6 +210,13 @@ def test_unpack_checks_the_expected_domain(tmp_path: Path) -> None:
         unpack(data, tmp_path, is_zip=True, domain="gizmo")
 
 
+def test_unpack_refuses_another_integration_in_the_repository(tmp_path: Path) -> None:
+    """The repository changed its integration: the tracked one must not be updated to it."""
+    data = tarball({"custom_components/other/manifest.json": manifest("other")})
+    with pytest.raises(InstallError, match="contiene la integración other, no gizmo"):
+        unpack(data, tmp_path, domain="gizmo")
+
+
 @pytest.mark.parametrize(
     ("raw", "layout"),
     [

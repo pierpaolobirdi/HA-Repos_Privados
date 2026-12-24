@@ -34,6 +34,12 @@ En **Repos Privados**, pulsa **Añadir repositorio** y elígelo de la lista.
 - Si la integración no está instalada, se instala la última versión y aparece un aviso en **Reparaciones** para reiniciar.
 - Si ya está instalada, te pide confirmación para adoptarla. No cambia ni desinstala nada: solo sus próximas actualizaciones vendrán de ahí. Desde entonces, actualízala solo con Repos Privados.
 
+## Actualizar
+
+Cuando hay una versión nueva, aparece en **Configuración → Sistema → Actualizaciones**. Al instalarla cambian los archivos, pero Home Assistant sigue con la versión anterior hasta que lo reinicias: el aviso para hacerlo sale en **Reparaciones**.
+
+Si la versión nueva contiene una integración distinta de la que se sigue, no se instala y se conserva la que había.
+
 ## Volver a una versión anterior
 
 En **Configuración → Herramientas → Acciones**:

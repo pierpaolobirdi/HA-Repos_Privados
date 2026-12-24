@@ -90,3 +90,9 @@ def test_repository_names_are_code_in_markdown() -> None:
         for key, text in _load(path.name).items():
             if key.startswith("config_subentries.repository.") and not key.endswith(".title"):
                 assert re.findall(r"(?<!`)\{repository\}|\{repository\}(?!`)", text) == [], (path.name, key)
+
+
+@pytest.mark.parametrize("name", sorted(path.name for path in TRANSLATIONS.glob("*.json")))
+def test_progress_title_has_no_placeholders(name: str) -> None:
+    """Home Assistant passes no placeholders to the title of a progress step."""
+    assert not PLACEHOLDER_RE.findall(_load(name)["config_subentries.repository.step.install.title"])

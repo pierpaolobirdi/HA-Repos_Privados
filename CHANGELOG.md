@@ -1,5 +1,10 @@
 # Cambios
 
+## 0.1.1
+
+- Corregido el título de la ventana que aparece mientras se instala una integración: dejaba un error en el registro de Home Assistant.
+- README: cómo se actualiza una integración y cuándo reiniciar.
+
 ## 0.1.0
 
 Primera versión, a partir de [Private Repositories 0.1.1](https://github.com/homeloom/ha-private-repositories) (licencia MIT).
